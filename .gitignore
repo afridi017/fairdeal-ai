@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+server/data/runtime_state.json
+server/data/runtime_state.tmp.json
+*-key.json
+service-account*.json
+*.pem

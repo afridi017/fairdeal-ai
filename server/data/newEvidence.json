@@ -1,0 +1,174 @@
+[
+  {
+    "evidenceId": "NEV-001",
+    "suggestedCaseId": "DSP-2026-102",
+    "merchantId": "MRC-DEANS-02",
+    "sourceType": "ITEMIZED_RECEIPT",
+    "title": "Re-issued Itemized POS Receipt #DBH-8821",
+    "submittedBy": "Merchant",
+    "submittedAt": "2026-12-27T09:15:00+05:00",
+    "reliability": "HIGH",
+    "summary": "Deans Brew House manager uploaded verified duplicate Z-report receipt showing brunch food subtotal of PKR 2,565 (excl. PKR 385 GST), total PKR 2,950, timestamped Saturday 11:18 PKT.",
+    "verifiedFields": {
+      "subtotal": 2565,
+      "taxAmount": 385,
+      "totalPaid": 2950,
+      "orderType": "DINE_IN",
+      "transactionTime": "11:18",
+      "dayOfWeek": "Saturday",
+      "items": "Avocado Sourdough Toast (1,200), Eggs Benedict (1,365)",
+      "excludedItemsPresent": false
+    },
+    "contradictsOrClarifies": "Resolves missing receipt & missing line-item gap on BILL-9042; subtotal PKR 2,565 exceeds PKR 2,200 minimum spend."
+  },
+  {
+    "evidenceId": "NEV-002",
+    "suggestedCaseId": "DSP-2026-103",
+    "merchantId": "MRC-HAYAT-03",
+    "sourceType": "BANK_SETTLEMENT",
+    "title": "Acquirer Card Authorization Log #AUTH-77412",
+    "submittedBy": "Payment Processor",
+    "submittedAt": "2026-12-27T10:30:00+05:00",
+    "reliability": "HIGH",
+    "summary": "Card processor confirmed initial authorization occurred on 2026-12-21 at 23:44:12 PKT (Monday) and POS batch settled 24 minutes later at 00:08 PKT (Tuesday).",
+    "verifiedFields": {
+      "authTimestamp": "2026-12-21T23:44:12+05:00",
+      "authDayOfWeek": "Monday",
+      "batchSettlementTimestamp": "2026-12-22T00:08:00+05:00",
+      "amountAuthorized": 3665,
+      "eligibleUnderOrderTimeRule": true
+    },
+    "contradictsOrClarifies": "Resolves midnight timestamp conflict between BILL-9043 POS batch log and Bogo Liv app scan."
+  },
+  {
+    "evidenceId": "NEV-003",
+    "suggestedCaseId": "DSP-2026-101",
+    "merchantId": "MRC-KHYBER-01",
+    "sourceType": "KITCHEN_LOG",
+    "title": "Separate Table Add-On Ticket #KT-319",
+    "submittedBy": "Customer",
+    "submittedAt": "2026-12-27T11:45:00+05:00",
+    "reliability": "MEDIUM",
+    "summary": "Customer provided secondary kitchen ticket from same table session 12 minutes later for Chicken Tikka Seekh Kabab (PKR 850) paid in cash, claiming total table food spend was PKR 3,400.",
+    "verifiedFields": {
+      "additionalItem": "Chicken Tikka Seekh Kabab",
+      "additionalFoodAmount": 850,
+      "paidBy": "Cash (no printed receipt hash)",
+      "combinedEligibleFoodSubtotal": 3400,
+      "sameTableSession": "Table 7"
+    },
+    "contradictsOrClarifies": "May raise eligible food subtotal from PKR 2,550 (excl. Mint Lemonade) to PKR 3,400, exceeding PKR 3,000 minimum spend — pending merchant confirmation of cash add-on."
+  },
+  {
+    "evidenceId": "NEV-004",
+    "suggestedCaseId": "DSP-2026-101",
+    "merchantId": "MRC-KHYBER-01",
+    "sourceType": "MERCHANT_MEMO",
+    "title": "Merchant Denial Confirmation Memo #KHG-44",
+    "submittedBy": "Merchant",
+    "submittedAt": "2026-12-27T12:10:00+05:00",
+    "reliability": "HIGH",
+    "summary": "Shift supervisor confirmed Table 7 single card invoice food subtotal excl. beverage was PKR 2,550 and no linked cash ticket was registered under the customer's Bogo Liv redemption QR.",
+    "verifiedFields": {
+      "eligibleFoodSubtotalVerified": 2550,
+      "beverageExcluded": 300,
+      "minimumSpendRequired": 3000,
+      "cashTicketVerified": false
+    },
+    "contradictsOrClarifies": "Directly contradicts unverified cash add-on claim; reinforces NOT_ELIGIBLE unless merchant POS audit finds Table 7 cash order."
+  },
+  {
+    "evidenceId": "NEV-005",
+    "suggestedCaseId": "DSP-2026-106",
+    "merchantId": "MRC-MARGALLA-06",
+    "sourceType": "MERCHANT_MEMO",
+    "title": "Signed Campaign Extension Approval #MTS-EXT-09",
+    "submittedBy": "Merchant",
+    "submittedAt": "2026-12-27T13:20:00+05:00",
+    "reliability": "HIGH",
+    "summary": "Margalla Thermal Spa general manager confirmed pre-expiry bookings placed on or before 2026-12-20 are honored through 2026-12-23, covering reservation #RES-4491 made 2026-12-18.",
+    "verifiedFields": {
+      "bookingDate": "2026-12-18",
+      "extensionValidUntil": "2026-12-23",
+      "merchantApprovedHonor": true,
+      "reservationId": "RES-4491"
+    },
+    "contradictsOrClarifies": "Clarifies post-expiry settlement on BILL-9046; merchant explicitly authorized honoring pre-expiry reservation."
+  },
+  {
+    "evidenceId": "NEV-006",
+    "suggestedCaseId": "DSP-2026-107",
+    "merchantId": "MRC-SADDAR-07",
+    "sourceType": "POS_VOID_SLIP",
+    "title": "Gateway Timeout & Void Slip #VOID-9047-A",
+    "submittedBy": "Payment Processor",
+    "submittedAt": "2026-12-27T14:05:00+05:00",
+    "reliability": "HIGH",
+    "summary": "Processor ledger shows BILL-9047-A at 19:20 PKT timed out after 30s and was automatically voided with PKR 0 captured and no discount dispensed. BILL-9047 at 19:22 PKT is the sole settled charge.",
+    "verifiedFields": {
+      "priorBillId": "BILL-9047-A",
+      "priorStatus": "VOIDED_TIMEOUT",
+      "priorAmountCaptured": 0,
+      "soleSettledBillId": "BILL-9047",
+      "duplicateRedemptionConfirmed": false
+    },
+    "contradictsOrClarifies": "Resolves duplicateCheckFlag conflict on BILL-9047; proves only one real redemption occurred."
+  },
+  {
+    "evidenceId": "NEV-007",
+    "suggestedCaseId": "DSP-2026-108",
+    "merchantId": "MRC-CHINAR-08",
+    "sourceType": "TABLE_RESERVATION",
+    "title": "Host Stand Table Log & Leftover Request #TBL-14",
+    "submittedBy": "Operations",
+    "submittedAt": "2026-12-27T15:10:00+05:00",
+    "reliability": "HIGH",
+    "summary": "Host stand record verifies party of 2 seated at Table 14 from 18:55 to 20:10 PKT. PKR 120 packaging box was added at bill close for uneaten rice leftovers, triggering automatic POS takeaway tag.",
+    "verifiedFields": {
+      "tableNumber": "14",
+      "seatedFrom": "18:55",
+      "seatedUntil": "20:10",
+      "actualOrderType": "DINE_IN",
+      "boxChargeReason": "Leftover packing",
+      "eligibleFoodSubtotal": 3730
+    },
+    "contradictsOrClarifies": "Resolves DINE_IN vs TAKEAWAY conflict on BILL-9048; food subtotal excl. box PKR 3,730 exceeds PKR 3,200 minimum."
+  },
+  {
+    "evidenceId": "NEV-008",
+    "suggestedCaseId": "DSP-2026-105",
+    "merchantId": "MRC-QISSA-05",
+    "sourceType": "APP_TELEMETRY",
+    "title": "Bogo Liv Redemption Warning Screenshot #APP-5092",
+    "submittedBy": "Operations",
+    "submittedAt": "2026-12-27T16:00:00+05:00",
+    "reliability": "HIGH",
+    "summary": "App checkout log confirms customer was shown an explicit banner stating 'Combo Platters & Bank Vouchers are excluded from OFF-BGL-005' prior to tapping continue.",
+    "verifiedFields": {
+      "exclusionDisclosureShown": true,
+      "bankVoucherCode": "BANK-GOLD-400",
+      "excludedItemsAccepted": true
+    },
+    "contradictsOrClarifies": "Confirms customer received clear disclosure before purchase; eliminates claim of hidden terms."
+  },
+  {
+    "evidenceId": "NEV-009",
+    "suggestedCaseId": "DSP-2026-109",
+    "merchantId": "MRC-TERRACE-09",
+    "sourceType": "POS_SETTLEMENT",
+    "title": "Merchant POS Settlement Record #POS-SET-9049",
+    "submittedBy": "Merchant",
+    "submittedAt": "2026-12-27T17:15:00+05:00",
+    "reliability": "HIGH",
+    "summary": "Official merchant POS settlement ledger records invoice BILL-9049 (hash sha256:c4128f7e90, PKR 3,680) as transacted and settled on Friday, 2026-12-25 at 21:14 PKT — contradicting the customer-submitted Saturday 2026-12-26 bill date.",
+    "verifiedFields": {
+      "transactionDate": "2026-12-25",
+      "dayOfWeek": "Friday",
+      "settlementTimestamp": "2026-12-25T21:14:00+05:00",
+      "receiptHash": "sha256:c4128f7e90",
+      "totalPaid": 3680,
+      "eligibleWeekendDay": false
+    },
+    "contradictsOrClarifies": "Directly contradicts customer-submitted Saturday bill (2026-12-26) on BILL-9049; Friday is outside Saturday–Sunday weekend offer validity AND falls on blackout date 2026-12-25."
+  }
+]

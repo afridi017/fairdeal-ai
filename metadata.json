@@ -1,0 +1,6 @@
+{
+  "name": "FairDeal AI",
+  "description": "Intelligent Offer Dispute & Trust Resolution Agent for BuildSprint 2026 by GDG Peshawar, sponsored by Bogo Liv.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

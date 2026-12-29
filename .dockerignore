@@ -1,0 +1,14 @@
+node_modules
+dist
+build
+.git
+.env
+.env.*
+!.env.example
+coverage
+*.log
+server/data/runtime_state.json
+server/data/runtime_state.tmp.json
+*-key.json
+service-account*.json
+*.pem
